@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/calculator_background"
+    android:padding="16dp"
+    tools:context=".MainActivity">
+
+    <!-- Header dengan tombol bahasa -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:paddingBottom="16dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/language"
+            android:textSize="16sp"
+            android:textColor="@color/display_text"
+            android:layout_marginRight="8dp" />
+
+        <Button
+            android:id="@+id/btnEnglish"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/english"
+            android:background="@drawable/button_background"
+            android:textColor="@color/button_text"
+            android:layout_marginRight="8dp" />
+
+        <Button
+            android:id="@+id/btnIndonesian"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/indonesian"
+            android:background="@drawable/button_background"
+            android:textColor="@color/button_text" />
+    </LinearLayout>
+
+    <!-- Display -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@color/display_background"
+        android:padding="16dp"
+        android:layout_marginBottom="16dp"
+        android:elevation="4dp">
+
+        <TextView
+            android:id="@+id/tvExpression"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textSize="20sp"
+            android:textColor="@color/display_text"
+            android:gravity="end"
+            android:maxLines="2" />
+
+        <TextView
+            android:id="@+id/tvResult"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="0"
+            android:textSize="32sp"
+            android:textColor="@color/display_text"
+            android:gravity="end"
+            android:layout_marginTop="8dp" />
+    </LinearLayout>
+
+    <!-- Tombol Kalkulator -->
+    <GridLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:columnCount="4"
+        android:rowCount="5"
+        android:alignmentMode="alignMargins"
+        android:columnOrderPreserved="false"
+        android:padding="8dp">
+
+        <!-- Baris 1 -->
+        <Button
+            android:id="@+id/btnClear"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="@string/clear"
+            android:textSize="24sp"
+            android:background="@drawable/button_background"
+            android:textColor="@color/clear_button"
+            android:layout_row="0"
+            android:layout_column="0" />
+
+        <Button
+            android:id="@+id/btnDelete"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="@string/delete"
+            android:textSize="20sp"
+            android:background="@drawable/button_background"
+            android:textColor="@color/button_text"
+            android:layout_row="0"
+            android:layout_column="1" />
+
+        <Button
+            android:id="@+id/btnPercentage"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="@string/percentage"
+            android:textSize="24sp"
+            android:background="@drawable/button_background_operator"
+            android:textColor="@color/operator_text"
+            android:layout_row="0"
+            android:layout_column="2" />
+
+        <Button
+            android:id="@+id/btnDivide"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="@string/divide"
+            android:textSize="24sp"
+            android:background="@drawable/button_background_operator"
+            android:textColor="@color/operator_text"
+            android:layout_row="0"
+            android:layout_column="3" />
+
+        <!-- Baris 2 -->
+        <Button
+            android:id="@+id/btnSeven"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="@string/seven"
+            android:textSize="24sp"
+            android:background="@drawable/button_background"
+            android:textColor="@color/button_text"
+            android:layout_row="1"
+            android:layout_column="0" />
+
+        <Button
+            android:id="@+id/btnEight"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="@string/eight"
+            android:textSize="24sp"
+            android:background="@drawable/button_background"
+            android:textColor="@color/button_text"
+            android:layout_row="1"
+            android:layout_column="1" />
+
+        <Button
+            android:id="@+id/btnNine"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="@string/nine"
+            android:textSize="24sp"
+            android:background="@drawable/button_background"
+            android:textColor="@color/button_text"
+            android:layout_row="1"
+            android:layout_column="2" />
+
+        <Button
+            android:id="@+id/btnMultiply"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="@string/multiply"
+            android:textSize="24sp"
+            android:background="@drawable/button_background_operator"
+            android:textColor="@color/operator_text"
+            android:layout_row="1"
+            android:layout_column="3" />
+
+        <!-- Baris 3 -->
+        <Button
+            android:id="@+id/btnFour"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="@string/four"
+            android:textSize="24sp"
+            android:background="@drawable/button_background"
+            android:textColor="@color/button_text"
+            android:layout_row="2"
+            android:layout_column="0" />
+
+        <Button
+            android:id="@+id/btnFive"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="@string/five"
+            android:textSize="24sp"
+            android:background="@drawable/button_background"
+            android:textColor="@color/button_text"
+            android:layout_row="2"
+            android:layout_column="1" />
+
+        <Button
+            android:id="@+id/btnSix"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="@string/six"
+            android:textSize="24sp"
+            android:background="@drawable/button_background"
+            android:textColor="@color/button_text"
+            android:layout_row="2"
+            android:layout_column="2" />
+
+        <Button
+            android:id="@+id/btnSubtract"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="@string/subtract"
+            android:textSize="24sp"
+            android:background="@drawable/button_background_operator"
+            android:textColor="@color/operator_text"
+            android:layout_row="2"
+            android:layout_column="3" />
+
+        <!-- Baris 4 -->
+        <Button
+            android:id="@+id/btnOne"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="@string/one"
+            android:textSize="24sp"
+            android:background="@drawable/button_background"
+            android:textColor="@color/button_text"
+            android:layout_row="3"
+            android:layout_column="0" />
+
+        <Button
+            android:id="@+id/btnTwo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="@string/two"
+            android:textSize="24sp"
+            android:background="@drawable/button_background"
+            android:textColor="@color/button_text"
+            android:layout_row="3"
+            android:layout_column="1" />
+
+        <Button
+            android:id="@+id/btnThree"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="@string/three"
+            android:textSize="24sp"
+            android:background="@drawable/button_background"
+            android:textColor="@color/button_text"
+            android:layout_row="3"
+            android:layout_column="2" />
+
+        <Button
+            android:id="@+id/btnAdd"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="@string/add"
+            android:textSize="24sp"
+            android:background="@drawable/button_background_operator"
+            android:textColor="@color/operator_text"
+            android:layout_row="3"
+            android:layout_column="3" />
+
+        <!-- Baris 5 -->
+        <Button
+            android:id="@+id/btnZero"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_columnWeight="2"
+            android:layout_margin="4dp"
+            android:text="@string/zero"
+            android:textSize="24sp"
+            android:background="@drawable/button_background"
+            android:textColor="@color/button_text"
+            android:layout_row="4"
+            android:layout_column="0"
+            android:layout_columnSpan="2" />
+
+        <Button
+            android:id="@+id/btnDecimal"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="@string/decimal"
+            android:textSize="24sp"
+            android:background="@drawable/button_background"
+            android:textColor="@color/button_text"
+            android:layout_row="4"
+            android:layout_column="2" />
+
+        <Button
+            android:id="@+id/btnEquals"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="@string/equals"
+            android:textSize="24sp"
+            android:background="@drawable/button_background_equals"
+            android:textColor="@color/operator_text"
+            android:layout_row="4"
+            android:layout_column="3" />
+
+    </GridLayout>
+
+</LinearLayout>
